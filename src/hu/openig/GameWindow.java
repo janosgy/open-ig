@@ -2194,7 +2194,8 @@ public class GameWindow extends JFrame implements GameControls {
 
             setSize(Math.min(mxs.width, Math.max(sw + dx, getWidth())), Math.min(mxs.height, Math.max(sh + dy, getHeight())));
 
-            commons.text().setFontScaling(config.uiScale / 100d);
+            // Keep vector-font metrics in logical pixels; GameWindow applies UI scale.
+            commons.text().setFontScaling(1d);
         }
     }
     @Override
@@ -2317,7 +2318,7 @@ public class GameWindow extends JFrame implements GameControls {
 
                 int th = 10;
 
-                UIColorLabel lbl = new UIColorLabel(th * config.uiScale / 100, commons.text());
+                UIColorLabel lbl = new UIColorLabel(th, commons.text());
                 lbl.width = config.tooltipWidth;
                 lbl.text(tooltipText);
                 lbl.width = lbl.maxWidth();
